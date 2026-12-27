@@ -14,8 +14,8 @@ export default async function BrandsPage() {
     <div>
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="font-display text-xl font-bold">Brand</h1>
-          <p className="mt-1 text-sm text-muted">{brands.length} brand terdaftar</p>
+          <h1 className="font-display text-2xl font-extrabold">Produk</h1>
+          <p className="mt-1 text-sm text-muted">{brands.length} produk</p>
         </div>
         <Link
           href="/admin/brands/new"
@@ -33,7 +33,7 @@ export default async function BrandsPage() {
             </div>
             <div className="min-w-0 flex-1">
               <div className="truncate text-sm font-bold">{b.name}</div>
-              <div className="truncate text-[11px] text-muted">{b.category} · {b.packages.length} paket</div>
+              <div className="truncate text-xs text-muted">{b.category}, {b.packages.length} paket</div>
             </div>
             <StatusToggle id={b.id} status={b.status} />
             <Link href={`/admin/brands/${b.id}`} className="flex h-8 w-8 items-center justify-center rounded-lg text-muted hover:bg-bg">
@@ -67,7 +67,7 @@ export default async function BrandsPage() {
                 </td>
                 <td className="p-3 font-semibold">{b.name}</td>
                 <td className="p-3 text-muted">{b.category}</td>
-                <td className="p-3 text-muted">{b.badge || "—"}</td>
+                <td className="p-3 text-muted">{b.badge || "Tidak ada"}</td>
                 <td className="p-3 text-muted">{b.packages.length}</td>
                 <td className="p-3">
                   <StatusToggle id={b.id} status={b.status} />
@@ -97,7 +97,7 @@ function StatusToggle({ id, status }: { id: string; status: string }) {
       <input type="hidden" name="status" value={next} />
       <button
         type="submit"
-        className={`rounded-full px-2.5 py-1 text-[11px] font-bold ${
+        className={`rounded-full px-2.5 py-1 text-xs font-bold ${
           status === "aktif" ? "bg-mint/15 text-mint" : "bg-muted/15 text-muted"
         }`}
       >

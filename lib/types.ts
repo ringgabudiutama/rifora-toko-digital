@@ -46,14 +46,6 @@ export interface Faq {
   order: number;
 }
 
-export interface Testimonial {
-  id: string;
-  name: string;
-  text: string;
-  rating: number;
-  order: number;
-}
-
 export interface AdminNumber {
   id: string;
   name: string;
@@ -75,9 +67,6 @@ export interface Settings {
 }
 
 export interface CartItem {
-  brandSlug: string;
-  brandName: string;
-  brandIcon: string;
-  logoUrl: string;
+  packageId: string;
   qty: number;
 }

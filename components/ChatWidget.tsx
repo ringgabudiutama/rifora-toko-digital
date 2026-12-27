@@ -1,81 +1,43 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { Send } from "lucide-react";
-import { aiReply } from "@/lib/ai-reply";
+import { aiReply, type Jawaban } from "@/lib/ai-reply";
 import type { AiKnowledge, Brand } from "@/lib/types";
 
-type Msg = { who: "bot" | "user"; text: string };
+type Msg = { who: "bot" | "user" } & Jawaban;
 
 export function ChatWidget({ brands, knowledge }: { brands: Brand[]; knowledge: AiKnowledge[] }) {
-  const [messages, setMessages] = useState<Msg[]>([
-    {
-      who: "bot",
-      text: "Halo! Saya AI Assistant Rifora 🤖\nAda yang bisa saya bantu? Tanyakan soal harga, cara order, garansi, produk, atau jam operasional.",
-    },
-  ]);
+  const [isi, setIsi] = useState<Msg[]>([{ who: "bot", teks: "Halo, mau cari aplikasi apa? Sebut namanya, nanti aku kasih daftar harganya." }]);
   const [input, setInput] = useState("");
-  const [typing, setTyping] = useState(false);
-  const scrollRef = useRef<HTMLDivElement>(null);
+  const ref = useRef<HTMLDivElement>(null);
+  const contoh = [brands[0] && `Harga ${brands[0].name}`, "Paket paling murah", "Cara pesan", "Garansinya bagaimana?"].filter(Boolean) as string[];
 
   useEffect(() => {
-    scrollRef.current?.scrollTo({ top: scrollRef.current.scrollHeight, behavior: "smooth" });
-  }, [messages, typing]);
+    ref.current?.scrollTo({ top: ref.current.scrollHeight, behavior: "smooth" });
+  }, [isi]);
 
-  function handleSend() {
-    const val = input.trim();
-    if (!val) return;
-    setMessages((m) => [...m, { who: "user", text: val }]);
+  function kirim(teks: string) {
+    const t = teks.trim();
+    if (!t) return;
     setInput("");
-    setTyping(true);
-    setTimeout(() => {
-      setTyping(false);
-      setMessages((m) => [...m, { who: "bot", text: aiReply(val, brands, knowledge) }]);
-    }, 600);
+    setIsi((m) => [...m, { who: "user", teks: t }, { who: "bot", ...aiReply(t, brands, knowledge) }]);
   }
 
   return (
-    <div className="flex h-[calc(100vh-9.5rem)] flex-col">
-      <div ref={scrollRef} className="flex-1 space-y-3 overflow-y-auto px-5 py-4">
-        {messages.map((m, i) => (
-          <div
-            key={i}
-            className={`max-w-[80%] whitespace-pre-line rounded-2xl px-4 py-2.5 text-[13px] leading-relaxed ${
-              m.who === "bot"
-                ? "rounded-tl-sm bg-card border border-line"
-                : "ml-auto rounded-tr-sm bg-primary text-white"
-            }`}
-          >
-            {m.text}
+    <div className="mx-auto flex h-[600px] max-h-[75vh] max-w-3xl flex-col overflow-hidden rounded-3xl bg-white shadow-soft">
+      <div ref={ref} aria-live="polite" className="flex-1 space-y-3 overflow-y-auto p-5 sm:p-7">
+        {isi.map((m, i) => (
+          <div key={i} className={`w-fit max-w-[85%] whitespace-pre-line rounded-2xl px-5 py-3.5 leading-relaxed ${m.who === "bot" ? "rounded-tl-md bg-bg" : "ml-auto rounded-tr-md bg-primary text-white"}`}>
+            {m.teks}
+            {m.brand && <Link href={`/produk/${m.brand.slug}`} className="mt-2 block font-bold text-primary underline underline-offset-4">Lihat paket {m.brand.nama}</Link>}
           </div>
         ))}
-        {typing && (
-          <div className="flex w-fit gap-1 rounded-2xl rounded-tl-sm border border-line bg-card px-4 py-3">
-            {[0, 1, 2].map((i) => (
-              <span
-                key={i}
-                className="h-1.5 w-1.5 animate-pulse rounded-full bg-muted"
-                style={{ animationDelay: `${i * 0.15}s` }}
-              />
-            ))}
-          </div>
-        )}
       </div>
-      <div className="flex items-center gap-2 border-t border-line bg-card px-4 py-3">
-        <input
-          value={input}
-          onChange={(e) => setInput(e.target.value)}
-          onKeyDown={(e) => e.key === "Enter" && handleSend()}
-          placeholder="Tanya sesuatu..."
-          className="flex-1 rounded-full border border-line bg-bg px-4 py-2.5 text-sm outline-none focus:border-primary"
-        />
-        <button
-          onClick={handleSend}
-          className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-primary text-white"
-          aria-label="Kirim"
-        >
-          <Send size={16} />
-        </button>
+      <div className="border-t p-4 sm:p-5">
+        <div className="mb-3 flex flex-wrap gap-2">{contoh.map((c) => <button key={c} type="button" onClick={() => kirim(c)} className="rounded-lg bg-primary-light px-3.5 py-2 text-sm font-semibold text-primary-dark transition hover:bg-primary hover:text-white">{c}</button>)}</div>
+        <form onSubmit={(e) => { e.preventDefault(); kirim(input); }} className="flex gap-2.5"><input aria-label="Tulis pertanyaan" value={input} onChange={(e) => setInput(e.target.value)} placeholder="Tulis pertanyaanmu" className="isian" /><button className="btn-ungu" aria-label="Kirim"><Send size={18} /></button></form>
       </div>
     </div>
   );

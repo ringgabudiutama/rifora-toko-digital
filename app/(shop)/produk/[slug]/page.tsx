@@ -1,57 +1,39 @@
+/* eslint-disable @next/next/no-img-element */
+import type { Metadata } from "next";
 import Link from "next/link";
-import Image from "next/image";
 import { notFound } from "next/navigation";
 import { ArrowLeft } from "lucide-react";
-import { OrderPanel } from "@/components/OrderPanel";
-import { getBrandBySlug, getAdminNumbers, getSettings } from "@/lib/data";
+import { BrandCard } from "@/components/BrandCard";
+import { PilihPaket } from "@/components/PilihPaket";
+import { getAdminNumbers, getBrandBySlug, getBrands, getSettings } from "@/lib/data";
 
-export const dynamic = "force-dynamic";
+type P = { params: Promise<{ slug: string }> };
 
-export default async function ProdukDetailPage({
-  params,
-}: {
-  params: Promise<{ slug: string }>;
-}) {
-  const { slug } = await params;
-  const [brand, admins, settings] = await Promise.all([
-    getBrandBySlug(slug),
-    getAdminNumbers(),
-    getSettings(),
-  ]);
+export async function generateMetadata({ params }: P): Promise<Metadata> {
+  return { title: (await getBrandBySlug((await params).slug))?.name ?? "Produk tidak ditemukan" };
+}
 
+export default async function ProdukDetailPage({ params }: P) {
+  const brand = await getBrandBySlug((await params).slug);
   if (!brand || brand.status !== "aktif") notFound();
+  const [admins, settings, semua] = await Promise.all([getAdminNumbers(), getSettings(), getBrands({ activeOnly: true })]);
+  const lain = semua.filter((b) => b.id !== brand.id).sort((a, b) => Number(b.category === brand.category) - Number(a.category === brand.category)).slice(0, 4);
 
   return (
-    <div className="pb-10">
-      <div className="flex items-center gap-3 px-5 pt-5">
-        <Link
-          href="/produk"
-          className="flex h-9 w-9 items-center justify-center rounded-full border border-line bg-card"
-          aria-label="Kembali"
-        >
-          <ArrowLeft size={17} />
-        </Link>
-      </div>
-
-      <div className="px-5 pt-3">
-        <div className="relative aspect-square w-full overflow-hidden rounded-xl2 bg-primary-light shadow-card">
-          <Image src={brand.logoUrl} alt={brand.name} fill sizes="480px" className="object-cover" unoptimized />
+    <>
+      <header className="relative isolate overflow-hidden bg-malam pb-28 pt-28 text-white lg:pt-36">
+        <img src={brand.logoUrl} alt="" className="absolute inset-0 -z-20 h-full w-full scale-125 object-cover opacity-70 blur-3xl" />
+        <div className="absolute inset-0 -z-10 bg-gradient-to-r from-malam via-[#140a48d9] to-[#140a4880]" />
+        <div className="wadah">
+          <Link href="/produk" className="mb-6 inline-flex items-center gap-2 font-semibold hover:underline"><ArrowLeft size={18} /> Semua produk</Link>
+          <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:gap-7"><img src={brand.logoUrl} alt="" className="h-24 w-24 rounded-[28px] object-cover shadow-soft sm:h-32 sm:w-32 sm:rounded-[34px]" /><div><h1 className="text-4xl font-extrabold sm:text-6xl">{brand.name}</h1><p className="mt-2 max-w-[56ch] leading-relaxed text-[#dcd8fb] sm:text-lg">{brand.description || brand.category}</p></div></div>
         </div>
-      </div>
-
-      <div className="px-5 pt-5 text-center">
-        <h1 className="font-display text-xl font-extrabold">{brand.name}</h1>
-        <span className="mt-1 inline-block rounded-full bg-primary-light px-3 py-1 text-[11px] font-bold text-primary">
-          {brand.category}
-        </span>
-        {brand.description && (
-          <p className="mx-auto mt-3 max-w-sm text-[13px] leading-relaxed text-muted">{brand.description}</p>
-        )}
-      </div>
-
-      <div className="mt-8">
-        <OrderPanel brand={brand} admins={admins} storeName={settings.storeName} />
-      </div>
-    </div>
+      </header>
+      <main className="wadah relative z-10 -mt-14 pb-20">
+        <PilihPaket brand={brand} admins={admins} storeName={settings.storeName} />
+        <h2 className="mb-6 mt-16 text-3xl font-extrabold">Aplikasi lain</h2>
+        <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4 lg:gap-5">{lain.map((b) => <BrandCard key={b.id} brand={b} />)}</div>
+      </main>
+    </>
   );
 }

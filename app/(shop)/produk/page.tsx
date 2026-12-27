@@ -1,25 +1,16 @@
-import { TopBar } from "@/components/TopBar";
+import type { Metadata } from "next";
+import { Kepala } from "@/components/Kepala";
 import { ProdukBrowser } from "@/components/ProdukBrowser";
-import { getBrands, getCategories, getSettings } from "@/lib/data";
+import { getBrands } from "@/lib/data";
 
-export const dynamic = "force-dynamic";
+export const metadata: Metadata = { title: "Produk" };
 
-export default async function ProdukPage({
-  searchParams,
-}: {
-  searchParams: Promise<{ kategori?: string }>;
-}) {
-  const { kategori } = await searchParams;
-  const [brands, categories, settings] = await Promise.all([
-    getBrands({ activeOnly: true }),
-    getCategories(),
-    getSettings(),
-  ]);
-
+export default async function ProdukPage({ searchParams }: { searchParams: Promise<{ kategori?: string; q?: string }> }) {
+  const { kategori = "", q = "" } = await searchParams;
+  const brands = await getBrands({ activeOnly: true });
   return (
-    <div>
-      <TopBar title="Produk" subtitle={`${brands.length} layanan tersedia`} compact logoUrl={settings.logoUrl} />
-      <ProdukBrowser brands={brands} categories={categories} initialCategory={kategori || "Semua"} />
-    </div>
+    <Kepala judul="Pilih aplikasinya" ket="Buka salah satu untuk melihat semua paket, harga, dan garansinya.">
+      <ProdukBrowser key={`${kategori}|${q}`} brands={brands} awal={{ q, kategori }} />
+    </Kepala>
   );
 }

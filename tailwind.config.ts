@@ -1,39 +1,25 @@
 import type { Config } from "tailwindcss";
 
-const config: Config = {
+export default {
   content: ["./app/**/*.{ts,tsx}", "./components/**/*.{ts,tsx}"],
   theme: {
     extend: {
       colors: {
         ink: "#14122B",
-        muted: "#6B6890",
-        line: "#E7E4FA",
-        bg: "#F5F5FF",
+        muted: "#5D5A78",
+        line: "#E4E1F4",
+        bg: "#F6F5FD",
         card: "#FFFFFF",
-        primary: {
-          DEFAULT: "#4B3AF0",
-          dark: "#2F1FB8",
-          light: "#EEEBFF",
-        },
+        primary: { DEFAULT: "#4B3AF0", dark: "#2F1FB8", light: "#EEEBFF" },
+        malam: "#140A48",
         coral: "#FF6B4A",
-        mint: "#16C79A",
+        mint: "#0B7A5C",
         amber: "#FFB238",
       },
-      fontFamily: {
-        display: ["var(--font-display)"],
-        body: ["var(--font-body)"],
-        mono: ["var(--font-mono)"],
-      },
-      borderRadius: {
-        xl2: "1.75rem",
-      },
-      boxShadow: {
-        soft: "0 12px 30px -12px rgba(20,18,43,0.18)",
-        card: "0 4px 18px -6px rgba(20,18,43,0.10)",
-      },
+      fontFamily: { display: ["var(--font-jakarta)", "system-ui", "sans-serif"], body: ["var(--font-jakarta)", "system-ui", "sans-serif"] },
+      borderRadius: { xl2: "1.25rem" },
+      boxShadow: { soft: "0 22px 50px -14px rgba(20,10,72,0.28)", card: "0 8px 24px -12px rgba(20,10,72,0.18)" },
     },
   },
   plugins: [],
-};
-
-export default config;
+} satisfies Config;

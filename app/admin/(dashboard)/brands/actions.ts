@@ -3,7 +3,8 @@
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { db } from "@/lib/db";
-import { slugify } from "@/lib/format";
+import { wajibAdmin } from "@/lib/wajib-admin";
+import { ikonHuruf, slugify } from "@/lib/format";
 import { uploadImage } from "@/lib/blob";
 
 async function uniqueSlug(name: string, ignoreId?: string) {
@@ -19,6 +20,7 @@ async function uniqueSlug(name: string, ignoreId?: string) {
 }
 
 export async function createBrand(formData: FormData) {
+  await wajibAdmin();
   const name = String(formData.get("name") || "").trim();
   if (!name) return;
 
@@ -34,7 +36,7 @@ export async function createBrand(formData: FormData) {
       description: String(formData.get("description") || ""),
       badge: String(formData.get("badge") || ""),
       status: String(formData.get("status") || "aktif"),
-      logoUrl: logoUrl || "https://placehold.co/200x200/4B3AF0/FFFFFF?text=" + encodeURIComponent(name[0] || "?"),
+      logoUrl: logoUrl || ikonHuruf(name),
     },
   });
 
@@ -44,6 +46,7 @@ export async function createBrand(formData: FormData) {
 }
 
 export async function updateBrand(id: string, formData: FormData) {
+  await wajibAdmin();
   const name = String(formData.get("name") || "").trim();
   if (!name) return;
 
@@ -74,6 +77,7 @@ export async function updateBrand(id: string, formData: FormData) {
 }
 
 export async function deleteBrand(formData: FormData) {
+  await wajibAdmin();
   const id = String(formData.get("id") || "");
   await db.brand.delete({ where: { id } });
   revalidatePath("/admin/brands");
@@ -81,6 +85,7 @@ export async function deleteBrand(formData: FormData) {
 }
 
 export async function toggleBrandStatus(formData: FormData) {
+  await wajibAdmin();
   const id = String(formData.get("id") || "");
   const status = String(formData.get("status") || "");
   await db.brand.update({ where: { id }, data: { status } });
@@ -91,9 +96,10 @@ export async function toggleBrandStatus(formData: FormData) {
 /* ---------- Packages (price, warranty, spec note) ---------- */
 
 export async function addPackage(brandId: string, formData: FormData) {
+  await wajibAdmin();
   const name = String(formData.get("name") || "").trim();
-  const price = Number(formData.get("price") || 0);
-  if (!name) return;
+  const price = Math.round(Number(formData.get("price")));
+  if (!name || !Number.isFinite(price) || price < 0) return;
 
   const count = await db.package.count({ where: { brandId } });
   await db.package.create({
@@ -111,6 +117,7 @@ export async function addPackage(brandId: string, formData: FormData) {
 }
 
 export async function deletePackage(formData: FormData) {
+  await wajibAdmin();
   const id = String(formData.get("id") || "");
   const brandId = String(formData.get("brandId") || "");
   await db.package.delete({ where: { id } });

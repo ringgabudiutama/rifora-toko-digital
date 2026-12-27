@@ -1,44 +1,28 @@
-/** Normalizes an Indonesian phone number ("0822...", "+62822...", "62822...") to bare 62xxxxxxxxxx for wa.me links. */
+import { formatRupiah } from "./format";
+
+/** Mengubah nomor Indonesia ("0822...", "+62822...") menjadi 62xxx untuk tautan wa.me. */
 export function toWaNumber(raw: string) {
   const digits = raw.replace(/\D/g, "");
   if (digits.startsWith("62")) return digits;
-  if (digits.startsWith("0")) return "62" + digits.slice(1);
-  return "62" + digits;
+  return "62" + digits.replace(/^0/, "");
 }
 
-export function buildOrderMessage(opts: {
-  storeName: string;
-  brandName: string;
-  qty: number;
-}) {
-  const { storeName, brandName, qty } = opts;
+export type Baris = { brand: string; paket: string; harga: number; qty: number };
+
+export const hitungTotal = (baris: Baris[]) => baris.reduce((s, b) => s + b.harga * b.qty, 0);
+
+export function pesanOrder(o: { storeName: string; baris: Baris[]; nama?: string; catatan?: string }) {
   return [
-    `Halo Admin *${storeName}* 👋`,
-    ``,
-    `Saya ingin order:`,
-    `🛍️ Produk: *${brandName}*`,
-    `🔢 Jumlah: ${qty}`,
-    ``,
-    `Mohon info paket, harga, dan langkah pembayarannya ya, terima kasih 🙏`,
+    `Halo Admin ${o.storeName}, saya mau pesan:`,
+    "",
+    ...o.baris.map((b, i) => `${i + 1}. *${b.brand}*, ${b.paket}\n   ${b.qty} x ${formatRupiah(b.harga)} = ${formatRupiah(b.harga * b.qty)}`),
+    "",
+    `*Total ${formatRupiah(hitungTotal(o.baris))}*`,
+    ...(o.nama?.trim() ? [`Nama: ${o.nama.trim()}`] : []),
+    ...(o.catatan?.trim() ? [`Catatan: ${o.catatan.trim()}`] : []),
+    "",
+    "Mohon info cara bayarnya. Terima kasih.",
   ].join("\n");
 }
 
-export function buildCartMessage(opts: {
-  storeName: string;
-  items: { brandName: string; qty: number }[];
-}) {
-  const { storeName, items } = opts;
-  return [
-    `Halo Admin *${storeName}* 👋`,
-    ``,
-    `Saya ingin order beberapa produk sekaligus:`,
-    ``,
-    ...items.map((i, idx) => `${idx + 1}. *${i.brandName}* (x${i.qty})`),
-    ``,
-    `Mohon info paket, harga, dan langkah pembayarannya ya, terima kasih 🙏`,
-  ].join("\n");
-}
-
-export function buildWaLink(phone: string, message: string) {
-  return `https://wa.me/${toWaNumber(phone)}?text=${encodeURIComponent(message)}`;
-}
+export const buildWaLink = (phone: string, message: string) => `https://wa.me/${toWaNumber(phone)}?text=${encodeURIComponent(message)}`;

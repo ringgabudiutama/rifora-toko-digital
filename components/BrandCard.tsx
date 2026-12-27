@@ -1,43 +1,24 @@
+/* eslint-disable @next/next/no-img-element */
 import Link from "next/link";
-import Image from "next/image";
+import { ChevronRight } from "lucide-react";
+import { formatRupiah } from "@/lib/format";
 import type { Brand } from "@/lib/types";
 
-const badgeStyle: Record<string, string> = {
-  "BEST SELLER": "bg-coral text-white",
-  HOT: "bg-amber text-ink",
-  NEW: "bg-mint text-white",
-};
+const LABEL: Record<string, string> = { "BEST SELLER": "Paling laris", HOT: "Banyak dicari", NEW: "Baru" };
 
-export function BrandCard({ brand, wide = false }: { brand: Brand; wide?: boolean }) {
+export function BrandCard({ brand }: { brand: Brand }) {
+  const murah = brand.packages.length ? Math.min(...brand.packages.map((p) => p.price)) : null;
   return (
-    <Link
-      href={`/produk/${brand.slug}`}
-      className={`group flex shrink-0 flex-col overflow-hidden rounded-xl2 border border-line bg-card shadow-card transition hover:-translate-y-0.5 hover:shadow-soft ${
-        wide ? "w-36" : "w-full"
-      }`}
-    >
-      <div className="relative flex aspect-square items-center justify-center bg-primary-light p-5">
-        <Image
-          src={brand.logoUrl}
-          alt={brand.name}
-          fill
-          sizes="200px"
-          className="object-cover"
-          unoptimized
-        />
-        {brand.badge && (
-          <span
-            className={`absolute left-2 top-2 rounded-full px-2 py-0.5 text-[9px] font-bold ${
-              badgeStyle[brand.badge] || "bg-primary text-white"
-            }`}
-          >
-            {brand.badge}
-          </span>
-        )}
+    <Link href={`/produk/${brand.slug}`} className="group flex flex-col rounded-[20px] border bg-white p-4 shadow-card sm:p-5 transition hover:-translate-y-1 hover:border-primary hover:shadow-soft">
+      <div className="flex items-start justify-between gap-3">
+        <img src={brand.logoUrl} alt="" loading="lazy" className="h-16 w-16 rounded-[18px] bg-primary-light object-cover" />
+        {brand.badge && <span className="hidden rounded-md bg-primary-light px-2.5 sm:block py-1 text-xs font-bold text-primary-dark">{LABEL[brand.badge] ?? brand.badge}</span>}
       </div>
-      <div className="flex flex-1 flex-col gap-0.5 p-3">
-        <div className="truncate text-sm font-bold">{brand.name}</div>
-        <div className="truncate text-[11px] text-muted">{brand.category}</div>
+      <h3 className="mt-4 text-lg font-bold leading-tight sm:text-xl">{brand.name}</h3>
+      <p className="text-sm text-muted">{brand.category}</p>
+      <div className="mt-5 flex items-end justify-between border-t pt-4">
+        <p className="text-sm leading-tight text-muted">{murah === null ? "Paket belum tersedia" : <>{brand.packages.length > 1 ? "Mulai" : "Harga"}<b className="block text-lg font-extrabold tracking-[-0.03em] text-ink">{formatRupiah(murah)}</b></>}</p>
+        <span className="grid h-10 w-10 place-items-center rounded-xl bg-primary-light text-primary transition group-hover:bg-primary group-hover:text-white"><ChevronRight size={19} /></span>
       </div>
     </Link>
   );

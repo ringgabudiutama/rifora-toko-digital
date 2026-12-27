@@ -1,11 +1,17 @@
+import { Kaki } from "@/components/Kaki";
+import { Navigasi } from "@/components/Navigasi";
 import { CartProvider } from "@/lib/cart-context";
-import { BottomNav } from "@/components/BottomNav";
+import { getCategories, getSettings } from "@/lib/data";
 
-export default function ShopLayout({ children }: { children: React.ReactNode }) {
+export const dynamic = "force-dynamic";
+
+export default async function ShopLayout({ children }: { children: React.ReactNode }) {
+  const [s, kategori] = await Promise.all([getSettings(), getCategories()]);
   return (
     <CartProvider>
-      <div className="mx-auto min-h-screen max-w-lg pb-24">{children}</div>
-      <BottomNav />
+      <Navigasi nama={s.storeName} logoUrl={s.logoUrl} />
+      {children}
+      <Kaki nama={s.storeName} logoUrl={s.logoUrl} kategori={kategori} />
     </CartProvider>
   );
 }

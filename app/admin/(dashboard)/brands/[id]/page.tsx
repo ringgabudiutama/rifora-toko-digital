@@ -25,7 +25,7 @@ export default async function EditBrandPage({ params }: { params: Promise<{ id: 
       </Link>
 
       <div>
-        <h1 className="font-display text-xl font-bold">Edit {brand.name}</h1>
+        <h1 className="font-display text-2xl font-extrabold">Edit {brand.name}</h1>
         <p className="mt-1 text-sm text-muted">/produk/{brand.slug}</p>
       </div>
 
@@ -47,8 +47,8 @@ export default async function EditBrandPage({ params }: { params: Promise<{ id: 
             <div key={p.id} className="flex items-center justify-between rounded-xl border border-line bg-bg px-3.5 py-3">
               <div className="min-w-0">
                 <div className="truncate text-sm font-semibold">{p.name}</div>
-                <div className="text-[11px] text-muted">
-                  {formatRupiah(p.price)} · Garansi {p.warranty} {p.note && `· ${p.note}`}
+                <div className="text-xs text-muted">
+                  {formatRupiah(p.price)}, Garansi {p.warranty} {p.note && `· ${p.note}`}
                 </div>
               </div>
               <DeleteButton

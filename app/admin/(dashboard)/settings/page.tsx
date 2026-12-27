@@ -13,7 +13,7 @@ export default async function SettingsPage() {
   return (
     <div className="mx-auto max-w-lg space-y-6">
       <div>
-        <h1 className="font-display text-xl font-bold">Pengaturan</h1>
+        <h1 className="font-display text-2xl font-extrabold">Pengaturan</h1>
         <p className="mt-1 text-sm text-muted">Identitas toko & nomor admin WhatsApp.</p>
       </div>
 
@@ -45,7 +45,7 @@ export default async function SettingsPage() {
       <div className="rounded-xl2 border border-line bg-card p-5 shadow-card">
         <h2 className="mb-4 font-display text-sm font-bold">Nomor Admin WhatsApp</h2>
         <p className="mb-4 text-xs text-muted">
-          Muncul sebagai pilihan admin saat pembeli menekan &ldquo;Beli Sekarang&rdquo; atau checkout keranjang.
+          Muncul sebagai pilihan saat pembeli mengirim pesanan.
         </p>
 
         <div className="space-y-2.5">
@@ -57,7 +57,7 @@ export default async function SettingsPage() {
                 </span>
                 <div>
                   <div className="text-sm font-semibold">{a.name}</div>
-                  <div className="text-[11px] text-muted">{a.phone}</div>
+                  <div className="text-xs text-muted">{a.phone}</div>
                 </div>
               </div>
               <DeleteButton action={deleteAdminNumber} hiddenFields={{ id: a.id }} confirmText="Hapus nomor admin ini?" />

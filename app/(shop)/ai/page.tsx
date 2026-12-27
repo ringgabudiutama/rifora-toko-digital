@@ -1,20 +1,11 @@
-import { TopBar } from "@/components/TopBar";
+import type { Metadata } from "next";
 import { ChatWidget } from "@/components/ChatWidget";
-import { getBrands, getAiKnowledge, getSettings } from "@/lib/data";
+import { Kepala } from "@/components/Kepala";
+import { getAiKnowledge, getBrands } from "@/lib/data";
 
-export const dynamic = "force-dynamic";
+export const metadata: Metadata = { title: "Tanya asisten" };
 
 export default async function AiPage() {
-  const [brands, knowledge, settings] = await Promise.all([
-    getBrands({ activeOnly: true }),
-    getAiKnowledge(),
-    getSettings(),
-  ]);
-
-  return (
-    <div>
-      <TopBar title="AI Assistant" compact logoUrl={settings.logoUrl} />
-      <ChatWidget brands={brands} knowledge={knowledge} />
-    </div>
-  );
+  const [brands, knowledge] = await Promise.all([getBrands({ activeOnly: true }), getAiKnowledge()]);
+  return <Kepala judul="Tanya asisten" ket="Jawabannya diambil dari daftar harga dan catatan toko, jadi angkanya selalu sama dengan halaman produk."><ChatWidget brands={brands} knowledge={knowledge} /></Kepala>;
 }

@@ -11,7 +11,7 @@ export function Field({
     <div>
       <label className="mb-1.5 block text-xs font-semibold text-muted">{label}</label>
       {children}
-      {hint && <p className="mt-1 text-[11px] text-muted">{hint}</p>}
+      {hint && <p className="mt-1 text-xs text-muted">{hint}</p>}
     </div>
   );
 }

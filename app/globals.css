@@ -3,48 +3,26 @@
 @tailwind utilities;
 
 @layer base {
-  * {
-    @apply border-line;
-  }
-  body {
-    font-family: var(--font-body), system-ui, sans-serif;
-  }
-  h1, h2, h3, .font-display {
-    font-family: var(--font-display), system-ui, sans-serif;
-  }
-  :focus-visible {
-    outline: 2.5px solid #4B3AF0;
-    outline-offset: 2px;
-    border-radius: 4px;
-  }
+  * { @apply border-line; }
+  html { scroll-behavior: smooth; scroll-padding-top: 6.5rem; }
+  h1, h2, h3 { @apply font-display tracking-[-0.03em]; text-wrap: balance; }
+  :focus-visible { outline: 3px solid #4b3af0; outline-offset: 2px; border-radius: 6px; }
 }
 
-@layer utilities {
-  .no-scrollbar::-webkit-scrollbar { display: none; }
-  .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
-
-  .font-tabular { font-variant-numeric: tabular-nums; }
+@layer components {
+  .wadah { @apply mx-auto w-full max-w-[1160px] px-5 sm:px-8; }
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-xl px-5 py-3 text-[15px] font-bold transition disabled:cursor-not-allowed disabled:opacity-60; }
+  .btn-utama { @apply btn bg-gradient-to-r from-[#e8452a] to-[#ff7a3d] text-white hover:brightness-110; }
+  .btn-ungu { @apply btn bg-primary text-white hover:bg-primary-dark; }
+  .btn-garis { @apply btn border-2 border-white/45 !py-2.5 text-white hover:border-white hover:bg-white/10; }
+  .btn-polos { @apply btn border border-[#cfcaea] bg-white text-ink hover:border-primary hover:text-primary; }
+  .isian { @apply w-full rounded-xl border border-[#cfcaea] bg-white px-4 py-3 text-[15px] placeholder:text-[#8d89ad] focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary-light; }
+  .judul { @apply text-[1.9rem] font-extrabold leading-[1.1] sm:text-[2.6rem]; }
 }
 
-/* ---- Hero signature: orbiting constellation ---- */
-@keyframes orbit-spin {
-  from { transform: rotate(0deg); }
-  to { transform: rotate(360deg); }
-}
-@keyframes orbit-spin-reverse {
-  from { transform: rotate(360deg); }
-  to { transform: rotate(0deg); }
-}
-@keyframes float-y {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-8px); }
-}
-.animate-orbit { animation: orbit-spin 22s linear infinite; }
-.animate-orbit-rev { animation: orbit-spin-reverse 18s linear infinite; }
-.animate-float { animation: float-y 4.5s ease-in-out infinite; }
+/* Dinding ikon aplikasi di belakang foto, dimiringkan supaya terasa berlapis */
+.dinding { transform: perspective(1100px) rotateX(24deg) rotateZ(-14deg) rotateY(-10deg) scale(1.15); transform-origin: 50% 50%; }
+.lengkung::before { content: ""; position: absolute; z-index: -1; left: -74px; top: -260px; bottom: -260px; width: 190px; border-radius: 50%; background: #25157f; }
+@media (max-width: 1023px) { .lengkung::before { display: none; } }
 
-@media (prefers-reduced-motion: reduce) {
-  .animate-orbit, .animate-orbit-rev, .animate-float {
-    animation: none !important;
-  }
-}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }

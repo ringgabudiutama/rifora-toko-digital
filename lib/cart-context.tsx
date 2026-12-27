@@ -3,66 +3,52 @@
 import { createContext, useContext, useEffect, useMemo, useState } from "react";
 import type { CartItem } from "./types";
 
-const STORAGE_KEY = "rifora_cart";
+const STORAGE_KEY = "rifora_cart_v2";
 
 type CartContextValue = {
   items: CartItem[];
+  siap: boolean;
   addItem: (item: CartItem) => void;
-  removeItem: (brandSlug: string) => void;
-  setQty: (brandSlug: string, qty: number) => void;
+  removeItem: (packageId: string) => void;
+  setQty: (packageId: string, qty: number) => void;
   clear: () => void;
   count: number;
 };
 
 const CartContext = createContext<CartContextValue | null>(null);
 
+/** Keranjang hanya menyimpan paket dan jumlahnya. Nama dan harga selalu diambil terbaru dari database. */
 export function CartProvider({ children }: { children: React.ReactNode }) {
   const [items, setItems] = useState<CartItem[]>([]);
-  const [hydrated, setHydrated] = useState(false);
+  const [siap, setSiap] = useState(false);
 
   useEffect(() => {
     try {
-      const raw = localStorage.getItem(STORAGE_KEY);
-      if (raw) setItems(JSON.parse(raw));
+      const isi = JSON.parse(localStorage.getItem(STORAGE_KEY) ?? "[]");
+      if (Array.isArray(isi)) setItems(isi.filter((i) => typeof i?.packageId === "string" && i.qty > 0));
     } catch {
-      /* ignore corrupt cart data */
+      /* isi keranjang rusak, mulai dari kosong */
     }
-    setHydrated(true);
+    setSiap(true);
   }, []);
 
   useEffect(() => {
-    if (hydrated) localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
-  }, [items, hydrated]);
+    if (!siap) return;
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
+    } catch {
+      /* penyimpanan browser ditutup, keranjang tetap jalan selama halaman terbuka */
+    }
+  }, [items, siap]);
 
-  const addItem = (item: CartItem) => {
-    setItems((prev) => {
-      const existing = prev.find((i) => i.brandSlug === item.brandSlug);
-      if (existing) {
-        return prev.map((i) =>
-          i.brandSlug === item.brandSlug ? { ...i, qty: i.qty + item.qty } : i
-        );
-      }
-      return [...prev, item];
-    });
-  };
-
-  const removeItem = (brandSlug: string) =>
-    setItems((prev) => prev.filter((i) => i.brandSlug !== brandSlug));
-
-  const setQty = (brandSlug: string, qty: number) =>
-    setItems((prev) =>
-      prev.map((i) => (i.brandSlug === brandSlug ? { ...i, qty: Math.max(1, qty) } : i))
-    );
-
-  const clear = () => setItems([]);
-
+  const batas = (n: number) => Math.min(20, Math.max(1, n));
+  const addItem = (item: CartItem) =>
+    setItems((p) => (p.some((i) => i.packageId === item.packageId) ? p.map((i) => (i.packageId === item.packageId ? { ...i, qty: batas(i.qty + item.qty) } : i)) : [...p, item]));
+  const removeItem = (id: string) => setItems((p) => p.filter((i) => i.packageId !== id));
+  const setQty = (id: string, qty: number) => setItems((p) => p.map((i) => (i.packageId === id ? { ...i, qty: batas(qty) } : i)));
   const count = useMemo(() => items.reduce((s, i) => s + i.qty, 0), [items]);
 
-  return (
-    <CartContext.Provider value={{ items, addItem, removeItem, setQty, clear, count }}>
-      {children}
-    </CartContext.Provider>
-  );
+  return <CartContext.Provider value={{ items, siap, addItem, removeItem, setQty, clear: () => setItems([]), count }}>{children}</CartContext.Provider>;
 }
 
 export function useCart() {

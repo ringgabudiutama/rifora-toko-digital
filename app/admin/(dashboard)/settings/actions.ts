@@ -2,9 +2,11 @@
 
 import { revalidatePath } from "next/cache";
 import { db } from "@/lib/db";
+import { wajibAdmin } from "@/lib/wajib-admin";
 import { uploadImage } from "@/lib/blob";
 
 export async function updateSettings(formData: FormData) {
+  await wajibAdmin();
   const storeName = String(formData.get("storeName") || "Rifora Premium");
   const tagline = String(formData.get("tagline") || "");
 
@@ -22,6 +24,7 @@ export async function updateSettings(formData: FormData) {
 }
 
 export async function addAdminNumber(formData: FormData) {
+  await wajibAdmin();
   const name = String(formData.get("name") || "").trim();
   const phone = String(formData.get("phone") || "").trim();
   if (!name || !phone) return;
@@ -32,6 +35,7 @@ export async function addAdminNumber(formData: FormData) {
 }
 
 export async function deleteAdminNumber(formData: FormData) {
+  await wajibAdmin();
   await db.adminNumber.delete({ where: { id: String(formData.get("id")) } });
   revalidatePath("/admin/settings");
   revalidatePath("/produk", "layout");

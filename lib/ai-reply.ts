@@ -1,42 +1,31 @@
 import { formatRupiah } from "./format";
 import type { AiKnowledge, Brand } from "./types";
 
-export function aiReply(question: string, brands: Brand[], knowledge: AiKnowledge[]): string {
+export type Jawaban = { teks: string; brand?: { nama: string; slug: string } };
+
+/** Menjawab dari daftar harga dan catatan toko. Tidak menebak kalau jawabannya tidak ada. */
+export function aiReply(question: string, brands: Brand[], knowledge: AiKnowledge[]): Jawaban {
   const q = question.toLowerCase();
+  const catatan = (kata: string) => knowledge.find((k) => k.topic.toLowerCase().includes(kata))?.content;
+  const ada = (...kata: string[]) => kata.some((k) => q.includes(k));
 
-  const foundBrand = brands.find((b) => q.includes(b.name.toLowerCase()));
-  if (foundBrand && foundBrand.packages.length) {
-    const cheapest = [...foundBrand.packages].sort((a, b) => a.price - b.price)[0];
-    return `${foundBrand.name} tersedia mulai dari ${formatRupiah(cheapest.price)} (${cheapest.name}, garansi ${cheapest.warranty}). Total ada ${foundBrand.packages.length} pilihan paket. Buka tab Produk untuk lihat semua paketnya ya!`;
+  const brand = brands.find((b) => q.includes(b.name.toLowerCase()) || q.includes(b.name.toLowerCase().split(" ")[0]));
+  if (brand?.packages.length) {
+    const murah = [...brand.packages].sort((a, b) => a.price - b.price);
+    return {
+      teks: `${brand.name} punya ${brand.packages.length} paket:\n${murah.slice(0, 5).map((p) => `${p.name}, ${formatRupiah(p.price)}`).join("\n")}`,
+      brand: { nama: brand.name, slug: brand.slug },
+    };
   }
+  if (ada("murah", "hemat")) {
+    const [p] = brands.flatMap((b) => b.packages.map((x) => ({ ...x, brand: b }))).sort((a, b) => a.price - b.price);
+    if (p) return { teks: `Yang paling hemat ${p.brand.name}, ${p.name}, harganya ${formatRupiah(p.price)}.`, brand: { nama: p.brand.name, slug: p.brand.slug } };
+  }
+  if (ada("cara", "order", "beli", "pesan")) return { teks: catatan("cara order") ?? "Pilih aplikasi, pilih paketnya, lalu tekan Pesan lewat WhatsApp. Rincian dan totalnya sudah terisi." };
+  if (ada("garansi")) return { teks: catatan("garansi") ?? "Lama garansi tertulis di setiap paket." };
+  if (ada("jam", "operasional", "buka")) return { teks: catatan("jam") ?? "Jam layanan bisa kamu tanyakan langsung ke admin." };
+  if (ada("harga", "berapa", "produk", "aplikasi", "apa saja")) return { teks: `Aplikasi yang tersedia: ${brands.map((b) => b.name).join(", ")}. Sebut salah satu untuk melihat harganya.` };
 
-  if (q.includes("harga") || q.includes("berapa")) {
-    return "Harga tiap brand berbeda-beda tergantung paket dan masa aktifnya. Silakan buka tab Produk lalu pilih brand yang kamu mau untuk melihat daftar harga lengkapnya.";
-  }
-  if (q.includes("order") || q.includes("beli") || q.includes("cara")) {
-    const k = knowledge.find((k) => k.topic.toLowerCase().includes("cara order"));
-    return k
-      ? k.content
-      : "Pilih brand di tab Produk, pilih paket, klik Beli Sekarang, lalu pilih admin — kamu akan diarahkan ke WhatsApp untuk konfirmasi.";
-  }
-  if (q.includes("garansi")) {
-    const k = knowledge.find((k) => k.topic.toLowerCase().includes("garansi"));
-    return k ? k.content : "Setiap paket punya masa garansi berbeda, cek keterangan di halaman detail produk ya.";
-  }
-  if (q.includes("jam") || q.includes("operasional") || q.includes("buka")) {
-    const k = knowledge.find((k) => k.topic.toLowerCase().includes("jam operasional"));
-    return k ? k.content : "Admin kami melayani setiap hari pukul 08.00 - 23.00 WIB.";
-  }
-  if (q.includes("produk") || q.includes("brand") || q.includes("apa saja")) {
-    return `Kami menyediakan ${brands.map((b) => b.name).join(", ")}. Cek tab Produk untuk detail lengkapnya!`;
-  }
-  if (q.includes("halo") || q.includes("hai") || q.includes("hi")) {
-    return "Halo juga! Ada yang bisa saya bantu seputar produk kami?";
-  }
-
-  for (const k of knowledge) {
-    if (q.includes(k.topic.toLowerCase())) return k.content;
-  }
-
-  return "Maaf, saya belum menemukan jawaban pastinya. Untuk info lebih lanjut, silakan hubungi admin kami langsung lewat tombol Beli Sekarang atau menu Keranjang.";
+  const lain = knowledge.find((k) => q.includes(k.topic.toLowerCase()));
+  return { teks: lain?.content ?? "Aku belum punya jawabannya. Coba sebut nama aplikasinya, atau tanya langsung ke admin." };
 }

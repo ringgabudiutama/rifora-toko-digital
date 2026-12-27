@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { ADMIN_COOKIE, verifyAdminToken } from "@/lib/auth";
+import { ADMIN_COOKIE, bacaPeran } from "@/lib/auth";
 
 export async function middleware(req: NextRequest) {
   const { pathname } = req.nextUrl;
@@ -8,7 +8,7 @@ export async function middleware(req: NextRequest) {
 
   if (pathname.startsWith("/admin")) {
     const token = req.cookies.get(ADMIN_COOKIE)?.value;
-    const valid = await verifyAdminToken(token);
+    const valid = await bacaPeran(token);
     if (!valid) {
       const loginUrl = new URL("/admin/login", req.url);
       return NextResponse.redirect(loginUrl);

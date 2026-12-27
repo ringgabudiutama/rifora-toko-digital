@@ -4,13 +4,13 @@ export default function manifest(): MetadataRoute.Manifest {
   return {
     name: "Rifora Premium",
     short_name: "Rifora",
-    description: "Your Trusted Premium Account Store",
+    description: "Langganan aplikasi premium",
     start_url: "/",
     scope: "/",
     display: "standalone",
     orientation: "portrait",
-    background_color: "#F5F5FF",
-    theme_color: "#4B3AF0",
+    background_color: "#FFFFFF",
+    theme_color: "#1A0F5C",
     icons: [
       { src: "/icon-192.png", sizes: "192x192", type: "image/png", purpose: "any" },
       { src: "/icon-192.png", sizes: "192x192", type: "image/png", purpose: "maskable" },

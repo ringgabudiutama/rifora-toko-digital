@@ -10,7 +10,7 @@ export default async function PromoPage() {
 
   return (
     <div className="mx-auto max-w-lg">
-      <h1 className="font-display text-xl font-bold">Promo</h1>
+      <h1 className="font-display text-2xl font-extrabold">Promo</h1>
       <p className="mt-1 mb-6 text-sm text-muted">Promo aktif tampil di halaman utama.</p>
 
       <div className="space-y-2.5">
@@ -18,7 +18,7 @@ export default async function PromoPage() {
           <div key={p.id} className="flex items-center justify-between rounded-xl2 border border-line bg-card p-4 shadow-card">
             <div className="min-w-0">
               <div className="truncate text-sm font-bold">{p.title}</div>
-              <div className="truncate text-[11px] text-muted">{p.desc}</div>
+              <div className="truncate text-xs text-muted">{p.desc}</div>
             </div>
             <div className="flex items-center gap-1">
               <form action={togglePromo}>
@@ -26,7 +26,7 @@ export default async function PromoPage() {
                 <input type="hidden" name="active" value={(!p.active).toString()} />
                 <button
                   type="submit"
-                  className={`rounded-full px-2.5 py-1 text-[11px] font-bold ${
+                  className={`rounded-full px-2.5 py-1 text-xs font-bold ${
                     p.active ? "bg-mint/15 text-mint" : "bg-muted/15 text-muted"
                   }`}
                 >

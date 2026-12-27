@@ -1,170 +1,70 @@
+/* eslint-disable @next/next/no-img-element */
+import Image from "next/image";
 import Link from "next/link";
-import { Search, Sparkles, Gift, Bot, Star, ArrowRight } from "lucide-react";
-import { TopBar } from "@/components/TopBar";
-import { Hero } from "@/components/Hero";
+import { ChevronRight, ListChecks, MessageCircle, Search, ShoppingBag, Tag } from "lucide-react";
 import { BrandCard } from "@/components/BrandCard";
 import { FaqAccordion } from "@/components/FaqAccordion";
-import { getBrands, getPromos, getFaqs, getTestimonials, getSettings } from "@/lib/data";
+import { getBrands, getFaqs, getPromos, getSettings } from "@/lib/data";
 
-export const dynamic = "force-dynamic";
+const LANGKAH = [
+  { ikon: ListChecks, judul: "Bandingkan paketnya", isi: "Harga, masa aktif, dan garansi tertulis jelas di setiap paket." },
+  { ikon: ShoppingBag, judul: "Masukkan ke keranjang", isi: "Bisa beberapa aplikasi sekaligus. Totalnya langsung terhitung." },
+  { ikon: MessageCircle, judul: "Kirim ke admin", isi: "Rincian pesanan sudah tertulis di WhatsApp, kamu tinggal menekan kirim." },
+];
 
 export default async function HomePage() {
-  const [brands, promos, faqs, testimonials, settings] = await Promise.all([
-    getBrands({ activeOnly: true }),
-    getPromos({ activeOnly: true }),
-    getFaqs(),
-    getTestimonials(),
-    getSettings(),
-  ]);
-
-  const categories = [...new Set(brands.map((b) => b.category))];
-  const popular = brands.filter((b) => b.badge === "BEST SELLER" || b.badge === "HOT");
-  const newest = [...brands].reverse().slice(0, 8);
+  const [brands, promos, faqs, settings] = await Promise.all([getBrands({ activeOnly: true }), getPromos({ activeOnly: true }), getFaqs(), getSettings()]);
+  const kategori = [...new Set(brands.map((b) => b.category))].filter(Boolean);
+  const pilihan = [...brands].sort((a, b) => Number(Boolean(b.badge)) - Number(Boolean(a.badge))).slice(0, 8);
+  const dinding = brands.length ? Array.from({ length: 40 }, (_, i) => brands[(i * 3 + Math.floor(i / 8)) % brands.length]) : [];
 
   return (
-    <div>
-      <TopBar title={settings.storeName} logoUrl={settings.logoUrl} />
-      <Hero
-        storeName={settings.storeName}
-        tagline={settings.tagline}
-        brandCount={brands.length}
-        logoUrl={settings.logoUrl}
-      />
-
-      <div className="px-5">
-        <Link
-          href="/produk"
-          className="flex items-center gap-3 rounded-xl2 border border-line bg-card px-4 py-3 text-sm text-muted shadow-card"
-        >
-          <Search size={17} />
-          Cari Canva, Netflix, ChatGPT...
-        </Link>
-      </div>
-
-      {categories.length > 0 && (
-        <div className="no-scrollbar mt-5 flex gap-2 overflow-x-auto px-5 pb-1">
-          {categories.map((c) => (
-            <Link
-              key={c}
-              href={`/produk?kategori=${encodeURIComponent(c)}`}
-              className="shrink-0 rounded-full border border-line bg-card px-3.5 py-1.5 text-xs font-semibold text-ink transition hover:border-primary hover:text-primary"
-            >
-              {c}
-            </Link>
-          ))}
+    <>
+      <section className="relative isolate h-[730px] overflow-clip bg-malam text-white lg:h-[780px]">
+        <div aria-hidden className="dinding absolute -right-24 -top-24 -z-20 grid w-[900px] grid-cols-8 gap-5 opacity-85 lg:-right-10 lg:-top-20 lg:w-[1080px]">
+          {dinding.map((b, i) => <img key={i} src={b.logoUrl} alt="" className={`aspect-square w-full rounded-[26%] object-cover ${i % 16 > 7 ? "translate-x-8" : ""}`} />)}
         </div>
-      )}
+        <div className="absolute inset-0 -z-10 bg-[linear-gradient(176deg,#140a48_0_40%,#2a17a0e6_54%,#4b3af080_72%,#ff6b4a99)] lg:bg-[radial-gradient(440px_520px_at_77%_62%,#ff6b4a8c,transparent_74%),linear-gradient(98deg,#140a48_0_32%,#24138ff2_44%,#4b3af0a6_62%,#c23fb58c_82%,#ff6b4a99)]" />
+        <div className="wadah relative h-full">
+          <h1 className="max-w-[640px] pt-28 text-[2.4rem] font-extrabold leading-[1.05] sm:text-[3.2rem] lg:pt-40 lg:text-[4rem]">Aplikasi premium, tinggal pilih paketnya</h1>
+          <p className="mt-4 max-w-[29rem] leading-relaxed text-[#dcd8fb] lg:mt-6 lg:text-lg">Desain, AI, musik, dan film dalam satu tempat. Harga dan garansinya tertulis sebelum kamu pesan.</p>
+          <div className="mt-6 flex flex-wrap gap-3 lg:mt-8"><Link href="/produk" className="btn-utama !px-6 !py-3.5">Lihat produk</Link><Link href="/ai" className="btn-garis !px-6">Tanya asisten</Link></div>
+          <Image src="/foto/orang.webp" alt="Perempuan menunjuk layar toko di ponselnya" width={1031} height={1164} priority className="absolute bottom-0 right-1/2 h-[350px] w-auto max-w-none translate-x-1/2 drop-shadow-[0_0_44px_#ff9a6a66] lg:right-4 lg:h-[640px] lg:translate-x-0" />
+        </div>
+      </section>
 
-      {popular.length > 0 && (
-        <Section icon={<Sparkles size={16} className="text-coral" />} title="Produk Populer">
-          <Row>
-            {popular.map((b) => (
-              <BrandCard key={b.id} brand={b} wide />
-            ))}
-          </Row>
-        </Section>
-      )}
+      <section className="wadah relative z-10 -mt-12 lg:-mt-14">
+        <div className="rounded-[22px] bg-white p-4 shadow-soft sm:p-5">
+          <form action="/produk" className="flex gap-2.5">
+            <label className="relative flex-1"><span className="sr-only">Cari aplikasi</span><Search size={19} className="absolute left-4 top-1/2 -translate-y-1/2 text-muted" /><input name="q" placeholder="Cari aplikasi, misalnya Canva" className="isian !py-3.5 !pl-12" /></label>
+            <button className="btn-ungu !px-5 sm:!px-8">Cari</button>
+          </form>
+          <div className="mt-3.5 flex flex-wrap gap-2">{kategori.map((k) => <Link key={k} href={`/produk?kategori=${encodeURIComponent(k)}`} className="rounded-lg bg-bg px-4 py-2 text-sm font-semibold transition hover:bg-primary hover:text-white">{k}</Link>)}</div>
+        </div>
+      </section>
 
-      <Section icon={<Star size={16} className="text-amber" />} title="Produk Terbaru">
-        <Row>
-          {newest.map((b) => (
-            <BrandCard key={b.id} brand={b} wide />
-          ))}
-        </Row>
-      </Section>
+      <section className="wadah pt-16 lg:pt-24">
+        <div className="mb-8 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between"><h2 className="judul max-w-[15ch]">Yang sering dipilih</h2><Link href="/produk" className="flex items-center gap-1.5 font-bold text-primary hover:underline">Lihat semua produk <ChevronRight size={18} /></Link></div>
+        <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4 lg:gap-5">{pilihan.map((b) => <BrandCard key={b.id} brand={b} />)}</div>
+      </section>
 
       {promos.length > 0 && (
-        <Section icon={<Gift size={16} className="text-mint" />} title="Promo">
-          <div className="space-y-3 px-5">
-            {promos.map((p) => (
-              <div
-                key={p.id}
-                className="rounded-xl2 bg-gradient-to-br from-primary to-primary-dark p-4 text-white shadow-soft"
-              >
-                <div className="font-display text-sm font-bold">{p.title}</div>
-                <div className="mt-1 text-[13px] text-white/80">{p.desc}</div>
-              </div>
-            ))}
-          </div>
-        </Section>
+        <section className="wadah pt-14"><div className="grid gap-4 md:grid-cols-[repeat(auto-fit,minmax(320px,1fr))]">{promos.map((p) => (
+          <div key={p.id} className="flex items-center gap-5 rounded-3xl bg-gradient-to-r from-[#d93a20] to-[#ff7a3d] p-7 text-white sm:p-9"><Tag size={38} className="shrink-0" /><div><h2 className="text-2xl font-extrabold sm:text-3xl">{p.title}</h2><p className="mt-1 text-lg">{p.desc}</p></div></div>
+        ))}</div></section>
       )}
 
-      {testimonials.length > 0 && (
-        <Section title="Kata Mereka">
-          <div className="no-scrollbar flex gap-3 overflow-x-auto px-5 pb-1">
-            {testimonials.map((t) => (
-              <div
-                key={t.id}
-                className="w-56 shrink-0 rounded-xl2 border border-line bg-card p-4 shadow-card"
-              >
-                <div className="mb-1.5 flex gap-0.5 text-amber">
-                  {Array.from({ length: t.rating }).map((_, i) => (
-                    <Star key={i} size={12} fill="currentColor" />
-                  ))}
-                </div>
-                <p className="text-[12.5px] leading-relaxed text-ink/80">&ldquo;{t.text}&rdquo;</p>
-                <div className="mt-2 text-xs font-bold">{t.name}</div>
-              </div>
-            ))}
+      <section id="cara-pesan" className="wadah pt-16 lg:pt-24">
+        <div className="grid overflow-hidden rounded-[28px] bg-[#25157f] text-white lg:min-h-[440px] lg:grid-cols-[.9fr_1fr]">
+          <div className="relative isolate h-64 overflow-hidden bg-malam lg:h-auto"><div aria-hidden className="dinding absolute -left-16 -top-10 grid w-[620px] grid-cols-5 gap-5">{dinding.slice(0, 25).map((b, i) => <img key={i} src={b.logoUrl} alt="" loading="lazy" className="aspect-square w-full rounded-[26%] object-cover" />)}</div><div className="absolute inset-0 bg-gradient-to-br from-transparent to-[#ff6b4a66]" /></div>
+          <div className="lengkung relative z-[1] self-center p-7 sm:p-10 lg:py-14 lg:pl-8 lg:pr-12">
+            <h2 className="text-[1.75rem] font-extrabold leading-tight sm:text-4xl">Pesan dalam tiga langkah</h2>
+            <ol className="mt-7 space-y-6">{LANGKAH.map(({ ikon: Ikon, judul, isi }) => <li key={judul} className="flex gap-4"><span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-gradient-to-br from-coral to-[#e8452a]"><Ikon size={22} /></span><div><b className="text-lg">{judul}</b><p className="mt-0.5 leading-relaxed text-[#cfc9f7]">{isi}</p></div></li>)}</ol>
           </div>
-        </Section>
-      )}
+        </div>
+      </section>
 
-      {faqs.length > 0 && (
-        <Section title="FAQ">
-          <div className="px-5">
-            <FaqAccordion faqs={faqs} />
-          </div>
-        </Section>
-      )}
-
-      <div className="px-5 pb-2 pt-3">
-        <Link
-          href="/ai"
-          className="flex items-center gap-3 rounded-xl2 border border-line bg-card p-4 shadow-card transition hover:border-primary"
-        >
-          <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-primary-light text-primary">
-            <Bot size={20} />
-          </span>
-          <div className="min-w-0 flex-1">
-            <div className="text-sm font-bold">Tanya AI Assistant Kami</div>
-            <div className="truncate text-xs text-muted">Siap bantu jawab harga, garansi & cara order</div>
-          </div>
-          <ArrowRight size={16} className="text-muted" />
-        </Link>
-      </div>
-
-      <footer className="px-5 pb-8 pt-6 text-center">
-        <p className="text-[11px] leading-relaxed text-muted">
-          © {new Date().getFullYear()} {settings.storeName}. Semua akun bergaransi resmi.
-          <br />
-          Belanja aman, cepat, dan terpercaya.
-        </p>
-      </footer>
-    </div>
+      {faqs.length > 0 && <section className="wadah grid gap-8 py-16 lg:grid-cols-[1fr_1.7fr] lg:py-24"><div><h2 className="judul">Sering ditanyakan</h2><p className="mt-4 max-w-[34ch] leading-relaxed text-muted">Belum ketemu jawabannya? Tanya asisten {settings.storeName}.</p><Link href="/ai" className="btn-polos mt-5">Tanya asisten</Link></div><FaqAccordion faqs={faqs} /></section>}
+    </>
   );
-}
-
-function Section({
-  title,
-  icon,
-  children,
-}: {
-  title: string;
-  icon?: React.ReactNode;
-  children: React.ReactNode;
-}) {
-  return (
-    <section className="mt-7">
-      <div className="mb-3 flex items-center gap-1.5 px-5">
-        {icon}
-        <h2 className="font-display text-[15px] font-bold">{title}</h2>
-      </div>
-      {children}
-    </section>
-  );
-}
-
-function Row({ children }: { children: React.ReactNode }) {
-  return <div className="no-scrollbar flex gap-3 overflow-x-auto px-5 pb-1">{children}</div>;
 }

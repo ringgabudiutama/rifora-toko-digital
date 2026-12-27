@@ -24,10 +24,6 @@ export async function getCategories() {
   return brands.map((b) => b.category).filter(Boolean);
 }
 
-export async function getBanners() {
-  return db.banner.findMany({ orderBy: { order: "asc" } });
-}
-
 export async function getPromos(opts: { activeOnly?: boolean } = {}) {
   return db.promo.findMany({
     where: opts.activeOnly ? { active: true } : undefined,
@@ -37,10 +33,6 @@ export async function getPromos(opts: { activeOnly?: boolean } = {}) {
 
 export async function getFaqs() {
   return db.faq.findMany({ orderBy: { order: "asc" } });
-}
-
-export async function getTestimonials() {
-  return db.testimonial.findMany({ orderBy: { order: "asc" } });
 }
 
 export async function getAdminNumbers() {

@@ -7,7 +7,6 @@ import { useState } from "react";
 import {
   LayoutDashboard,
   Tag,
-  GalleryHorizontal,
   Gift,
   CircleHelp,
   Bot,
@@ -20,16 +19,15 @@ import {
 import { logout } from "@/app/admin/login/actions";
 
 const items = [
-  { href: "/admin", label: "Dashboard", icon: LayoutDashboard },
-  { href: "/admin/brands", label: "Brand", icon: Tag },
-  { href: "/admin/banners", label: "Banner", icon: GalleryHorizontal },
+  { href: "/admin", label: "Ringkasan", icon: LayoutDashboard },
+  { href: "/admin/brands", label: "Produk", icon: Tag },
   { href: "/admin/promo", label: "Promo", icon: Gift },
-  { href: "/admin/faq", label: "FAQ", icon: CircleHelp },
-  { href: "/admin/ai", label: "AI Knowledge", icon: Bot },
+  { href: "/admin/faq", label: "Tanya jawab", icon: CircleHelp },
+  { href: "/admin/ai", label: "Catatan asisten", icon: Bot },
   { href: "/admin/settings", label: "Pengaturan", icon: Settings },
 ];
 
-export function AdminSidebar({ logoUrl }: { logoUrl?: string }) {
+export function AdminSidebar({ logoUrl, coba }: { logoUrl?: string; coba?: boolean }) {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
 
@@ -37,7 +35,7 @@ export function AdminSidebar({ logoUrl }: { logoUrl?: string }) {
     <>
       <button
         onClick={() => setOpen(true)}
-        className="fixed left-4 top-4 z-30 flex h-10 w-10 items-center justify-center rounded-xl border border-line bg-card shadow-card md:hidden"
+        className="fixed bottom-4 left-4 z-30 flex h-10 w-10 items-center justify-center rounded-xl border border-line bg-card shadow-card md:hidden"
         aria-label="Buka menu"
       >
         <Menu size={18} />
@@ -63,7 +61,7 @@ export function AdminSidebar({ logoUrl }: { logoUrl?: string }) {
             </div>
             <div>
               <div className="text-sm font-bold leading-none">Rifora</div>
-              <div className="mt-0.5 text-[10px] text-muted">Admin Panel</div>
+              <div className="mt-0.5 text-xs text-muted">Halaman admin</div>
             </div>
           </div>
           <button onClick={() => setOpen(false)} className="p-1 md:hidden" aria-label="Tutup menu">
@@ -80,7 +78,7 @@ export function AdminSidebar({ logoUrl }: { logoUrl?: string }) {
                 href={href}
                 onClick={() => setOpen(false)}
                 className={`flex items-center gap-2.5 rounded-xl px-3 py-2.5 text-sm font-semibold transition ${
-                  active ? "bg-primary-light text-primary" : "text-muted hover:bg-bg hover:text-ink"
+                  active ? "bg-primary text-white" : "text-muted hover:bg-bg hover:text-ink"
                 }`}
               >
                 <Icon size={17} />
@@ -97,9 +95,9 @@ export function AdminSidebar({ logoUrl }: { logoUrl?: string }) {
             className="flex items-center gap-2.5 rounded-xl px-3 py-2.5 text-sm font-semibold text-muted hover:bg-bg hover:text-ink"
           >
             <Store size={17} />
-            Lihat Toko
+            Lihat toko
           </Link>
-          <form action={logout}>
+          {!coba && <form action={logout}>
             <button
               type="submit"
               className="flex w-full items-center gap-2.5 rounded-xl px-3 py-2.5 text-sm font-semibold text-coral hover:bg-coral/10"
@@ -107,7 +105,7 @@ export function AdminSidebar({ logoUrl }: { logoUrl?: string }) {
               <LogOut size={17} />
               Keluar
             </button>
-          </form>
+          </form>}
         </div>
       </aside>
     </>

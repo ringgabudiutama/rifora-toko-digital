@@ -9,7 +9,7 @@ export default function NewBrandPage() {
       <Link href="/admin/brands" className="mb-4 flex items-center gap-1.5 text-sm font-semibold text-muted">
         <ArrowLeft size={16} /> Kembali
       </Link>
-      <h1 className="font-display text-xl font-bold">Tambah Brand</h1>
+      <h1 className="font-display text-2xl font-extrabold">Tambah produk</h1>
       <p className="mt-1 mb-6 text-sm text-muted">Paket harga bisa ditambahkan setelah brand dibuat.</p>
 
       <form action={createBrand} className="rounded-xl2 border border-line bg-card p-5 shadow-card">
