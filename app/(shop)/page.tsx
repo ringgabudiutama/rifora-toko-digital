@@ -27,10 +27,10 @@ export default async function HomePage() {
         </div>
         <div className="absolute inset-0 -z-10 bg-[linear-gradient(176deg,#140a48_0_40%,#2a17a0e6_54%,#4b3af080_72%,#ff6b4a99)] lg:bg-[radial-gradient(440px_520px_at_77%_62%,#ff6b4a8c,transparent_74%),linear-gradient(98deg,#140a48_0_32%,#24138ff2_44%,#4b3af0a6_62%,#c23fb58c_82%,#ff6b4a99)]" />
         <div className="wadah relative h-full">
-          <h1 className="max-w-[640px] pt-28 text-[2.4rem] font-extrabold leading-[1.05] sm:text-[3.2rem] lg:pt-40 lg:text-[4rem]">Aplikasi premium, tinggal pilih paketnya</h1>
+          <h1 className="max-w-[640px] lg:max-w-[500px] xl:max-w-[640px] pt-28 text-[2.4rem] font-extrabold leading-[1.05] sm:text-[3.2rem] lg:pt-40 lg:text-[3.1rem] xl:text-[4rem]">Aplikasi premium, tinggal pilih paketnya</h1>
           <p className="mt-4 max-w-[29rem] leading-relaxed text-[#dcd8fb] lg:mt-6 lg:text-lg">Desain, AI, musik, dan film dalam satu tempat. Harga dan garansinya tertulis sebelum kamu pesan.</p>
           <div className="mt-6 flex flex-wrap gap-3 lg:mt-8"><Link href="/produk" className="btn-utama !px-6 !py-3.5">Lihat produk</Link><Link href="/ai" className="btn-garis !px-6">Tanya asisten</Link></div>
-          <Image src="/foto/orang.webp" alt="Perempuan menunjuk layar toko di ponselnya" width={1031} height={1164} priority className="absolute bottom-0 right-1/2 h-[350px] w-auto max-w-none translate-x-1/2 drop-shadow-[0_0_44px_#ff9a6a66] lg:right-4 lg:h-[640px] lg:translate-x-0" />
+          <Image src="/foto/orang.webp" alt="Dua orang memilih paket aplikasi lewat ponsel dan tablet" width={1278} height={1620} quality={90} sizes="(min-width: 1024px) 550px, 330px" priority className="absolute -bottom-3 right-1/2 h-[322px] w-auto max-w-none translate-x-1/2 drop-shadow-[0_0_44px_#ff9a6a66] lg:-bottom-6 lg:right-0 lg:h-[560px] xl:h-[670px] lg:translate-x-0" />
         </div>
       </section>
 
