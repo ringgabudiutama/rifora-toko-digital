@@ -1,6 +1,6 @@
-/* eslint-disable @next/next/no-img-element */
 import Link from "next/link";
 import { ChevronRight } from "lucide-react";
+import { LogoProduk } from "@/components/LogoProduk";
 import { formatRupiah } from "@/lib/format";
 import type { Brand } from "@/lib/types";
 
@@ -11,7 +11,7 @@ export function BrandCard({ brand }: { brand: Brand }) {
   return (
     <Link href={`/produk/${brand.slug}`} className="group flex flex-col rounded-[20px] border bg-white p-4 shadow-card sm:p-5 transition hover:-translate-y-1 hover:border-primary hover:shadow-soft">
       <div className="flex items-start justify-between gap-3">
-        <img src={brand.logoUrl} alt="" loading="lazy" className="h-16 w-16 rounded-[18px] bg-primary-light object-cover" />
+        <LogoProduk src={brand.logoUrl} nama={brand.name} ukuran={64} className="h-16 w-16 rounded-[18px] ring-1 ring-line" />
         {brand.badge && <span className="hidden rounded-md bg-primary-light px-2.5 sm:block py-1 text-xs font-bold text-primary-dark">{LABEL[brand.badge] ?? brand.badge}</span>}
       </div>
       <h3 className="mt-4 text-lg font-bold leading-tight sm:text-xl">{brand.name}</h3>

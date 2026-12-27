@@ -1,9 +1,9 @@
-/* eslint-disable @next/next/no-img-element */
 import Image from "next/image";
 import Link from "next/link";
 import { ChevronRight, ListChecks, MessageCircle, Search, ShoppingBag, Tag } from "lucide-react";
 import { BrandCard } from "@/components/BrandCard";
 import { FaqAccordion } from "@/components/FaqAccordion";
+import { LogoProduk } from "@/components/LogoProduk";
 import { getBrands, getFaqs, getPromos, getSettings } from "@/lib/data";
 
 const LANGKAH = [
@@ -22,7 +22,7 @@ export default async function HomePage() {
     <>
       <section className="relative isolate h-[730px] overflow-clip bg-malam text-white lg:h-[780px]">
         <div aria-hidden className="dinding absolute -right-24 -top-24 -z-20 grid w-[900px] grid-cols-8 gap-5 opacity-85 lg:-right-10 lg:-top-20 lg:w-[1080px]">
-          {dinding.map((b, i) => <img key={i} src={b.logoUrl} alt="" className={`aspect-square w-full rounded-[26%] object-cover ${i % 16 > 7 ? "translate-x-8" : ""}`} />)}
+          {dinding.map((b, i) => <LogoProduk key={i} src={b.logoUrl} nama={b.name} ukuran={128} className={`aspect-square w-full rounded-[26%] ${i % 16 > 7 ? "translate-x-8" : ""}`} />)}
         </div>
         <div className="absolute inset-0 -z-10 bg-[linear-gradient(176deg,#140a48_0_40%,#2a17a0e6_54%,#4b3af080_72%,#ff6b4a99)] lg:bg-[radial-gradient(440px_520px_at_77%_62%,#ff6b4a8c,transparent_74%),linear-gradient(98deg,#140a48_0_32%,#24138ff2_44%,#4b3af0a6_62%,#c23fb58c_82%,#ff6b4a99)]" />
         <div className="wadah relative h-full">
@@ -56,7 +56,7 @@ export default async function HomePage() {
 
       <section id="cara-pesan" className="wadah pt-16 lg:pt-24">
         <div className="grid overflow-hidden rounded-[28px] bg-[#25157f] text-white lg:min-h-[440px] lg:grid-cols-[.9fr_1fr]">
-          <div className="relative isolate h-64 overflow-hidden bg-malam lg:h-auto"><div aria-hidden className="dinding absolute -left-16 -top-10 grid w-[620px] grid-cols-5 gap-5">{dinding.slice(0, 25).map((b, i) => <img key={i} src={b.logoUrl} alt="" loading="lazy" className="aspect-square w-full rounded-[26%] object-cover" />)}</div><div className="absolute inset-0 bg-gradient-to-br from-transparent to-[#ff6b4a66]" /></div>
+          <div className="relative isolate h-64 overflow-hidden bg-malam lg:h-auto"><div aria-hidden className="dinding absolute -left-16 -top-10 grid w-[620px] grid-cols-5 gap-5">{dinding.slice(0, 25).map((b, i) => <LogoProduk key={i} src={b.logoUrl} nama={b.name} ukuran={128} className="aspect-square w-full rounded-[26%] object-cover" />)}</div><div className="absolute inset-0 bg-gradient-to-br from-transparent to-[#ff6b4a66]" /></div>
           <div className="lengkung relative z-[1] self-center p-7 sm:p-10 lg:py-14 lg:pl-8 lg:pr-12">
             <h2 className="text-[1.75rem] font-extrabold leading-tight sm:text-4xl">Pesan dalam tiga langkah</h2>
             <ol className="mt-7 space-y-6">{LANGKAH.map(({ ikon: Ikon, judul, isi }) => <li key={judul} className="flex gap-4"><span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-gradient-to-br from-coral to-[#e8452a]"><Ikon size={22} /></span><div><b className="text-lg">{judul}</b><p className="mt-0.5 leading-relaxed text-[#cfc9f7]">{isi}</p></div></li>)}</ol>

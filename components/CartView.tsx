@@ -1,4 +1,3 @@
-/* eslint-disable @next/next/no-img-element */
 "use client";
 
 import Link from "next/link";
@@ -6,6 +5,7 @@ import { useState } from "react";
 import { MessageCircle, Trash2 } from "lucide-react";
 import { Jumlah } from "@/components/Jumlah";
 import { KirimWhatsApp } from "@/components/KirimWhatsApp";
+import { LogoProduk } from "@/components/LogoProduk";
 import { useCart } from "@/lib/cart-context";
 import { formatRupiah } from "@/lib/format";
 import type { AdminNumber } from "@/lib/types";
@@ -33,7 +33,7 @@ export function CartView({ admins, storeName, paket }: { admins: AdminNumber[]; 
       <section className="h-fit rounded-3xl bg-white px-5 py-2 shadow-soft sm:px-8">
         <ul className="divide-y">{isi.map((i) => (
           <li key={i.id} className="flex flex-wrap items-center gap-4 py-5">
-            <img src={i.logo} alt="" className="h-16 w-16 rounded-[18px] object-cover" />
+            <LogoProduk src={i.logo} nama={i.brand} ukuran={64} className="h-16 w-16 rounded-[18px] ring-1 ring-line" />
             <div className="min-w-0 flex-1 basis-44"><Link href={`/produk/${i.slug}`} className="text-lg font-bold hover:text-primary">{i.brand}</Link><p className="text-sm leading-snug text-muted">{i.nama}</p><p className="mt-1 text-sm font-semibold">{formatRupiah(i.harga)}</p></div>
             <Jumlah nilai={i.qty} ubah={(n) => setQty(i.id, n)} nama={i.nama} />
             <b className="ml-auto min-w-24 text-right text-lg font-extrabold tracking-[-0.03em]">{formatRupiah(i.harga * i.qty)}</b>
