@@ -1,7 +1,7 @@
 # Rifora Premium — Next.js + Database Asli
 
 Rebuild total dari versi localStorage lama. Sekarang semua data (brand, paket,
-harga, banner, promo, FAQ, AI knowledge, nomor admin) tersimpan di **Postgres
+harga, promo, tanya jawab, catatan asisten, nomor admin) tersimpan di **Postgres
 sungguhan**, bukan localStorage — jadi data tidak hilang tiap deploy ulang,
 dan bisa diakses/diedit dari device manapun lewat panel admin.
 
@@ -15,7 +15,7 @@ asli" (itu soal data katalog yang dikelola admin).
 - **Pembeli**: `/` (beranda), `/produk` (browse), `/produk/[slug]` (detail +
   pilih paket + beli), `/keranjang`, `/ai` (AI assistant)
 - **Admin**: `/admin` (login dilindungi middleware), kelola brand & paket
-  (dengan upload foto), banner, promo, FAQ, AI knowledge, dan nomor WA admin
+  (dengan upload foto), promo, tanya jawab, catatan asisten, dan nomor WA admin
 
 Stack: **Next.js 15 (App Router) + TypeScript + Tailwind + Prisma + Postgres
 + Vercel Blob**. Semua gratis di tier Hobby Vercel.
