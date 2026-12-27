@@ -1,11 +1,13 @@
 import { db } from "./db";
 
 export async function getBrands(opts: { activeOnly?: boolean } = {}) {
-  return db.brand.findMany({
+  const brands = await db.brand.findMany({
     where: opts.activeOnly ? { status: "aktif" } : undefined,
     include: { packages: { orderBy: { order: "asc" } } },
     orderBy: [{ order: "asc" }, { name: "asc" }],
   });
+  // Di toko, produk yang belum punya paket ditaruh paling belakang.
+  return opts.activeOnly ? brands.sort((a, b) => Number(b.packages.length > 0) - Number(a.packages.length > 0)) : brands;
 }
 
 export async function getBrandBySlug(slug: string) {

@@ -15,7 +15,8 @@ const LANGKAH = [
 export default async function HomePage() {
   const [brands, promos, faqs, settings] = await Promise.all([getBrands({ activeOnly: true }), getPromos({ activeOnly: true }), getFaqs(), getSettings()]);
   const kategori = [...new Set(brands.map((b) => b.category))].filter(Boolean);
-  const pilihan = [...brands].sort((a, b) => Number(Boolean(b.badge)) - Number(Boolean(a.badge))).slice(0, 8);
+  const nilai = (b: (typeof brands)[number]) => (b.packages.length ? 2 : 0) + (b.badge ? 1 : 0);
+  const pilihan = [...brands].sort((a, b) => nilai(b) - nilai(a)).slice(0, 8);
   const dinding = brands.length ? Array.from({ length: 40 }, (_, i) => brands[(i * 3 + Math.floor(i / 8)) % brands.length]) : [];
 
   return (
