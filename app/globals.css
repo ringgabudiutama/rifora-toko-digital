@@ -10,7 +10,7 @@
 }
 
 @layer components {
-  .wadah { @apply mx-auto w-full max-w-[1240px] px-4 sm:px-6; }
+  .wadah { @apply mx-auto w-full max-w-[1840px] px-4 sm:px-6 lg:px-10 xl:px-14 2xl:px-20; }
   .btn { @apply inline-flex min-h-[46px] items-center justify-center gap-2 rounded-full px-6 py-2.5 text-[15px] font-semibold transition disabled:cursor-not-allowed disabled:opacity-60; }
   .btn-utama { @apply btn bg-primary text-white hover:bg-primary-dark; }
   .btn-ungu { @apply btn-utama; }

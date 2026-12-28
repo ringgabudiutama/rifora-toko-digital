@@ -29,7 +29,7 @@ export function ProdukBrowser({ brands, awal }: { brands: Brand[]; awal: { q: st
       </div>
       <p className="mb-5 mt-8 text-muted" aria-live="polite">{hasil.length} aplikasi</p>
       {hasil.length ? (
-        <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4 lg:gap-5">{hasil.map((b) => <BrandCard key={b.id} brand={b} />)}</div>
+        <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4 lg:gap-5 2xl:grid-cols-5">{hasil.map((b) => <BrandCard key={b.id} brand={b} />)}</div>
       ) : (
         <div className="rounded-[20px] border bg-white p-10 text-center"><p className="text-xl font-bold">Aplikasinya belum ada</p><p className="mb-5 mt-1 text-muted">Coba kata lain, atau lihat semua aplikasi.</p><button type="button" onClick={() => { setQ(""); setPilih(""); }} className="btn-ungu">Lihat semua</button></div>
       )}
