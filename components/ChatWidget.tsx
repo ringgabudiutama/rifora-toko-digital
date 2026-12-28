@@ -8,8 +8,11 @@ import type { AiKnowledge, Brand } from "@/lib/types";
 
 type Msg = { who: "bot" | "user" } & Jawaban;
 
-export function ChatWidget({ brands, knowledge }: { brands: Brand[]; knowledge: AiKnowledge[] }) {
-  const [isi, setIsi] = useState<Msg[]>([{ who: "bot", teks: "Halo, mau cari aplikasi apa? Sebut namanya, nanti aku kasih daftar harganya." }]);
+export function ChatWidget({ brands, knowledge, awal = "" }: { brands: Brand[]; knowledge: AiKnowledge[]; awal?: string }) {
+  const [isi, setIsi] = useState<Msg[]>(() => [
+    { who: "bot", teks: "Halo, mau cari aplikasi apa? Sebut namanya, nanti aku kasih daftar harganya." },
+    ...(awal ? [{ who: "user" as const, teks: awal }, { who: "bot" as const, ...aiReply(awal, brands, knowledge) }] : []),
+  ]);
   const [input, setInput] = useState("");
   const ref = useRef<HTMLDivElement>(null);
   const contoh = [brands[0] && `Harga ${brands[0].name}`, "Paket paling murah", "Cara pesan", "Garansinya bagaimana?"].filter(Boolean) as string[];

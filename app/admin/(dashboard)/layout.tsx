@@ -12,9 +12,9 @@ export default async function AdminDashboardLayout({ children }: { children: Rea
   return (
     <>
       {peran === "coba" && (
-        <div className="flex flex-wrap items-center justify-between gap-3 bg-gradient-to-r from-[#d93a20] to-[#e8551f] px-5 py-3 text-sm text-white">
+        <div className="flex flex-wrap items-center justify-between gap-3 bg-primary px-5 py-3 text-sm text-white">
           <p><b>Mode coba admin.</b> Silakan lihat-lihat. Perubahan apa pun tidak akan tersimpan.</p>
-          <form action={selesaiCoba}><button className="rounded-lg bg-white px-4 py-2 font-bold text-[#a62a14]">Selesai mencoba</button></form>
+          <form action={selesaiCoba}><button className="rounded-full bg-white px-4 py-2 font-bold text-primary-dark">Selesai mencoba</button></form>
         </div>
       )}
       <div className="min-h-screen bg-bg md:flex">

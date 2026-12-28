@@ -21,17 +21,15 @@ export default async function ProdukDetailPage({ params }: P) {
 
   return (
     <>
-      <header className="relative isolate overflow-hidden bg-malam pb-28 pt-28 text-white lg:pt-36">
-        <LogoProduk src={brand.logoUrl} nama={brand.name} ukuran={128} className="absolute inset-0 -z-20 h-full w-full scale-125 opacity-70 blur-3xl" />
-        <div className="absolute inset-0 -z-10 bg-gradient-to-r from-malam via-[#140a48d9] to-[#140a4880]" />
+      <header className="bg-bg pb-24 pt-8 lg:pt-10">
         <div className="wadah">
-          <Link href="/produk" className="mb-6 inline-flex items-center gap-2 font-semibold hover:underline"><ArrowLeft size={18} /> Semua produk</Link>
-          <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:gap-7"><LogoProduk src={brand.logoUrl} nama={brand.name} ukuran={128} utama className="h-24 w-24 rounded-[28px] shadow-soft sm:h-32 sm:w-32 sm:rounded-[34px]" /><div><h1 className="text-4xl font-extrabold sm:text-6xl">{brand.name}</h1><p className="mt-2 max-w-[56ch] leading-relaxed text-[#dcd8fb] sm:text-lg">{brand.description || brand.category}</p></div></div>
+          <Link href="/produk" className="mb-6 inline-flex items-center gap-2 text-[15px] font-semibold hover:text-primary"><ArrowLeft size={18} /> Semua produk</Link>
+          <div className="flex items-center gap-5 sm:gap-7"><LogoProduk src={brand.logoUrl} nama={brand.name} ukuran={128} utama className="h-20 w-20 shrink-0 rounded-[22px] shadow-[0_18px_34px_-16px_rgba(60,10,14,.5)] sm:h-32 sm:w-32 sm:rounded-[34px]" /><div><h1 className="text-3xl font-bold sm:text-5xl">{brand.name}</h1><p className="mt-1.5 max-w-[56ch] leading-relaxed text-muted sm:text-lg">{brand.description || brand.category}</p></div></div>
         </div>
       </header>
       <main className="wadah relative z-10 -mt-14 pb-20">
         <PilihPaket brand={brand} admins={admins} storeName={settings.storeName} />
-        <h2 className="mb-6 mt-16 text-3xl font-extrabold">Aplikasi lain</h2>
+        <h2 className="mb-6 mt-16 text-[1.55rem] font-bold sm:text-[1.9rem]">Aplikasi lain</h2>
         <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4 lg:gap-5">{lain.map((b) => <BrandCard key={b.id} brand={b} />)}</div>
       </main>
     </>

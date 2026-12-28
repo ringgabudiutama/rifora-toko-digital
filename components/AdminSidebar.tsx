@@ -52,12 +52,8 @@ export function AdminSidebar({ logoUrl, coba }: { logoUrl?: string; coba?: boole
       >
         <div className="mb-6 flex items-center justify-between">
           <div className="flex items-center gap-2.5">
-            <div className="relative flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-gradient-to-br from-primary to-primary-dark font-display text-sm font-extrabold text-white">
-              {logoUrl ? (
-                <Image src={logoUrl} alt="Logo" fill sizes="36px" className="object-cover" unoptimized />
-              ) : (
-                "R"
-              )}
+            <div className="relative flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden">
+              <Image src={logoUrl || "/logo.svg"} alt="Logo" fill sizes="36px" className="object-contain" unoptimized />
             </div>
             <div>
               <div className="text-sm font-bold leading-none">Rifora</div>
